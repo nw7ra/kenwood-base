@@ -18,6 +18,8 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 
 ## Connections
 
+With the board seen from above and the jacks at the top, the order from left to right is USB, serial, band B, band A, speaker A, hand mic. Facing the jacks from outside the box, it runs right to left.
+
 | Connector | Use | Pins |
 | --- | --- | --- |
 | J1 | Host, USB 3 Type-B wired for USB 2.0 | |
@@ -27,6 +29,8 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 | J4 | Hand mic | Same as port A, with pin 7 open |
 | J6 | Transceiver speaker output, 3.5 mm | Tip audio, sleeve return, ring not connected |
 | J5 | Transceiver serial port | 1 CTS in, 3 receive in, 5 GND, 6 transmit out, 8 RTS out, others open |
+
+Port B is J3 pins 1 to 8 and port A is J3 pins 13 to 20.
 
 Plugging into J6 disconnects port A pin 7, so band A audio comes from one or the other. For most transceivers, a plain mic cable plus a 3.5 mm mono cable is enough. The signal return is the mic cable's ground: R29 (4.7 kΩ) keeps the plug sleeve off the box ground, because some speaker outputs drive both wires. J6 has a metal bushing, so keep it from touching a metal case.
 
