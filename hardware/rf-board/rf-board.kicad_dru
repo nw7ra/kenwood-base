@@ -1,0 +1,6 @@
+(version 1)
+# The SMA is an edge-mount part, so its pads run to the board edge by design.
+(rule "sma_edge_pads"
+	(condition "A.memberOfFootprint('J3') || B.memberOfFootprint('J3')")
+	(constraint edge_clearance (min 0mm))
+	(severity ignore))

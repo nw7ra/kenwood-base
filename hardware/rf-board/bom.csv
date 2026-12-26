@@ -1,0 +1,36 @@
+References,Qty,Value,Footprint,Part or note
+C1,1,1nF 100V C0G,C_1206_3216Metric,
+C2,1,1nF 100V C0G,C_0805_2012Metric,
+"C3,C4,C10,C11",4,1nF,C_0805_2012Metric,
+"C5,C7,C8",3,100nF,C_0805_2012Metric,
+C6,1,10uF 16V,C_1206_3216Metric,
+C9,1,330nF,C_0805_2012Metric,
+"D1,D2",2,BAR63-05,SOT-23,Infineon BAR6305E6327HTSA1
+D3,1,BAV99,SOT-23,"BAV99, any maker"
+D4-D8,5,BAT54,SOT-23,
+D9,1,1N4148W,D_SOD-123,
+D10,1,12V,D_SOD-123,"BZT52C12 or equivalent, 12 V zener"
+D11,1,SHARE green,LED_0805_2012Metric,
+J1,1,ANTENNA SO-239,SO239_PinPad,"4-hole flange, 25.4 mm square, PTFE"
+J2,1,KENWOOD SO-239,SO239_PinPad,"4-hole flange, 25.4 mm square, PTFE"
+J3,1,SDR SMA,SMA_Amphenol_132289_EdgeMount,Amphenol 132289
+J4,1,LINE START,Coax_RG316_Pads,No part: solder RG-316 here
+J5,1,LINE END,Coax_RG316_Pads,No part: solder RG-316 here
+J6,1,CONTROL,PinHeader_1x06_P2.54mm_Vertical,Header to the audio board
+J7,1,SDR ENABLE,PinHeader_1x02_P2.54mm_Vertical,Header for the panel switch
+K1,1,HF3-53S,Relay_TE_HF3S_50ohm,TE 2-1462051-3 (HF3 53S)
+L1,1,330nH,L_0805_2012Metric,"Self-resonance above 450 MHz, 150 mA or more"
+"Q1,Q2",2,2N7002,SOT-23,
+Q3,1,AO3401A,SOT-23,
+"R1,R2",2,4.7k,R_1206_3216Metric,
+"R3,R14,R15",3,1k,R_0805_2012Metric,
+"R4,R12",2,100k,R_0805_2012Metric,
+"R5,R8,R9",3,10k,R_0805_2012Metric,
+R6,1,47k,R_0805_2012Metric,
+R7,1,3.3k,R_0805_2012Metric,
+"R10,R11",2,100R,R_1206_3216Metric,
+R13,1,330k,R_0805_2012Metric,
+U1,1,LMV331,SOT-23-5,
+U2,1,74HC14,SOIC-14_3.9x8.7mm_P1.27mm,
+W1,1,RG-316 coax,,"370 mm to start, trimmed to about 351 mm"
+SW1,1,SPST panel switch,,"SDR ENABLE, wires to J7"
