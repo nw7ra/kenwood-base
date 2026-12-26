@@ -8,7 +8,7 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 
 - **USB:** a USB2514B hub. Port 1 is the band A soundcard, port 2 is band B, port 3 is the serial port, and port 4 is disabled.
 - **Soundcards:** two CM108B codecs. GPIO3 high keys PTT. COS pulls VOLDN low.
-- **Hand mic:** K1 rests with the hand mic connected to the transceiver, so the mic works with USB unplugged. It moves to the soundcard only while codec A is keying and the hand mic isn't pressed.
+- **Hand mic:** K2 rests with the hand mic connected to the transceiver, so the mic works with USB unplugged. It moves to the soundcard only while codec A is keying and the hand mic isn't pressed.
 - **COS:** band A compares rectified speaker audio with the RV3 setting. Band B uses the transceiver's squelch output.
 - **Serial:** a CP2102N and a MAX3232 give RS-232 on an RJ-45.
 
