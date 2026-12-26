@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "Kenwood remote base: RF board")
+		(title "Remote base: RF board")
 		(date "2026-12-26")
 		(rev "A")
 		(comment 1 "Prototype. Not built or tested.")
@@ -98,8 +98,8 @@
 	(net 12 "/PTT_B")
 	(net 13 "/REF")
 	(net 14 "/RF_THRU")
-	(net 15 "/SDR_EN")
-	(net 16 "/SDR_RF")
+	(net 15 "/RX_EN")
+	(net 16 "/RX_RF")
 	(net 17 "/SHARE")
 	(net 18 "/SHARE_N")
 	(net 19 "/TX")
@@ -876,7 +876,7 @@
 				)
 			)
 		)
-		(property "Value" "SDR ENABLE"
+		(property "Value" "RX ENABLE"
 			(at 0 4.92 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1063,7 +1063,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 15 "/SDR_EN")
+			(net 15 "/RX_EN")
 			(uuid "b991d576-58fc-4ec1-a879-7abb176a7e95")
 		)
 		(embedded_fonts no)
@@ -3277,7 +3277,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 16 "/SDR_RF")
+			(net 16 "/RX_RF")
 			(uuid "113c9939-b553-4431-8268-eb40234c1427")
 		)
 		(pad "2" smd roundrect
@@ -3317,7 +3317,7 @@
 				)
 			)
 		)
-		(property "Value" "KENWOOD SO-239"
+		(property "Value" "TRANSCEIVER SO-239"
 			(at 0 3 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4280,7 +4280,7 @@
 			(size 1.475 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 16 "/SDR_RF")
+			(net 16 "/RX_RF")
 			(zone_connect 2)
 			(uuid "bd081fde-3746-468e-8c11-2a74b9eec7f6")
 		)
@@ -5841,7 +5841,7 @@
 			(at 4 3.81)
 			(size 2 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net 16 "/SDR_RF")
+			(net 16 "/RX_RF")
 			(zone_connect 2)
 			(uuid "1cbb6c8e-09b4-4cf1-acc4-f6f1b7db4574")
 		)
@@ -6699,7 +6699,7 @@
 				)
 			)
 		)
-		(property "Value" "SDR SMA"
+		(property "Value" "RX SMA"
 			(at 5 6 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -11535,7 +11535,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 15 "/SDR_EN")
+			(net 15 "/RX_EN")
 			(uuid "6d6c4e1f-7de5-4b17-9c72-4663f464ef32")
 		)
 		(pad "2" smd roundrect
@@ -11674,7 +11674,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 15 "/SDR_EN")
+			(net 15 "/RX_EN")
 			(uuid "a07bd407-0534-4011-8c4a-5118fbe0fcbf")
 		)
 		(pad "2" smd roundrect
@@ -12104,7 +12104,7 @@
 			)
 		)
 	)
-	(gr_text "SDR ENABLE"
+	(gr_text "RX ENABLE"
 		(at 88.3 112 0)
 		(layer "F.SilkS")
 		(uuid "5e21df25-6c32-4a21-a9ca-9406f0fff962")
@@ -12126,7 +12126,7 @@
 			)
 		)
 	)
-	(gr_text "SDR SHARING"
+	(gr_text "RX SHARING"
 		(at 122 104.6 0)
 		(layer "F.SilkS")
 		(uuid "63f12709-96b0-4437-bc66-5bcfe7382635")
@@ -12148,7 +12148,7 @@
 			)
 		)
 	)
-	(gr_text "KENWOOD REMOTE BASE"
+	(gr_text "REMOTE BASE"
 		(at 134 94 0)
 		(layer "F.SilkS")
 		(uuid "a94fd6ab-5dcd-4843-b161-cfa74bc1aea4")
@@ -12181,7 +12181,7 @@
 			)
 		)
 	)
-	(gr_text "KENWOOD"
+	(gr_text "TRANSCEIVER"
 		(at 103 63.2 0)
 		(layer "F.SilkS")
 		(uuid "58bf039e-0157-4b84-a6ae-8841db08e9b2")
@@ -12192,7 +12192,7 @@
 			)
 		)
 	)
-	(gr_text "SDR"
+	(gr_text "RX"
 		(at 142.6 58.2 0)
 		(layer "F.SilkS")
 		(uuid "abe9531e-f349-4bf1-8e23-9af85bbfb80e")

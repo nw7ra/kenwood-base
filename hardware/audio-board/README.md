@@ -1,0 +1,106 @@
+# Audio and USB board, rev A
+
+This board puts two USB soundcards and a serial port behind one USB cable, and connects them to a dual-band transceiver and a hand mic. It is a KiCad 9 project. Nobody has built or measured it yet.
+
+![Top of the board](images/top.png)
+
+The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are in [bom.csv](bom.csv).
+
+## What's on it
+
+- **USB:** a USB2514B hub. Port 1 is the band A soundcard, port 2 is band B, port 3 is the serial port, and port 4 is disabled.
+- **Soundcards:** two CM108B codecs. GPIO3 high keys PTT. On band B, COS pulls VOLDN low.
+- **Soundcard names:** U9 and U10 are 93C46 memory chips that hold each soundcard's USB name. See [Naming the soundcards](#naming-the-soundcards).
+- **Hand mic:** K2 rests with the hand mic connected to the transceiver, so the mic works with USB unplugged. It moves to the soundcard only while codec A is keying and the hand mic isn't pressed.
+- **COS:** band B uses the transceiver's squelch output. Band A has no COS circuit, because the mic jack carries no squelch signal. AllStar detects voice in software instead.
+- **Lights:** the PTT and band B COS lights follow the signal lines. The band A receive light is on when codec A's GPIO1 is high, so it works only while AllStar is running.
+- **Serial:** a CP2102N and a MAX3232 give RS-232 on an RJ-45.
+
+## Connections
+
+With the board seen from above and the jacks at the top, the order from left to right is USB, serial, band B, band A, speaker A, hand mic. Facing the jacks from outside the box, it runs right to left.
+
+| Connector | Use | Pins |
+| --- | --- | --- |
+| J1 | Host, USB 3 Type-B wired for USB 2.0 | |
+| J2 | RF board J6 | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 and 6 not connected |
+| J3 port A | Transceiver mic jack | 1 up, 2 8 V, 3 GND, 4 PTT, 5 mic ground, 6 mic audio, 7 speaker audio in (optional), 8 down |
+| J3 port B | Transceiver data jack | 1 receive audio, 2 transmit audio, 3 PTT, 4 COS, 5 not connected, 6 to 8 GND |
+| J4 | Hand mic | Same as port A, with pin 7 open |
+| J6 | Transceiver speaker output, 3.5 mm | Tip audio, sleeve return, ring not connected |
+| J5 | Transceiver serial port | 1 CTS in, 3 receive in, 5 GND, 6 transmit out, 8 RTS out, others open |
+
+Port B is J3 pins 1 to 8 and port A is J3 pins 13 to 20.
+
+Plugging into J6 disconnects port A pin 7, so band A audio comes from one or the other. For most transceivers, a plain mic cable plus a 3.5 mm mono cable is enough. The signal return is the mic cable's ground: R29 (4.7 kΩ) keeps the plug sleeve off the box ground, because some speaker outputs drive both wires. J6 has a metal bushing, so keep it from touching a metal case.
+
+| Jumper | Fit it when |
+| --- | --- |
+| JP2 | Software should see band B COS. Leave it open for Dire Wolf |
+| JP3 | The transceiver's data port is set to 1200 baud, which needs a much lower level |
+
+## Naming the soundcards
+
+A new board shows two soundcards with the same default name. [F4JNT's CM108B EEPROM Manager](https://github.com/F4JNT-AF/CM108B_EEPROM_Manager) writes a name to each one over USB. It has to be done once per box, and the name then shows on any computer. The steps below come from reading the script and the Linux source, and haven't been run on this board.
+
+The script always opens the first CM108B it finds, and this board has two, so hide one while you write the other:
+
+1. Find the two soundcards' USB paths, such as `1-1.1` (hub port 1, band A) and `1-1.2` (hub port 2, band B). `lsusb -t` shows the tree.
+2. Hide band B: `echo 0 | sudo tee /sys/bus/usb/devices/1-1.2/authorized`
+3. Set the product name to `BAND_A` in the script's `config.ini`, leave VID, PID and HID alone, and run it with `--burn_config config.ini`.
+4. Write `1` to the same `authorized` file, hide band A instead, and repeat with `BAND_B`.
+5. Unplug the box, plug it back in, and check with `arecord -l`.
+
+Use the underscore. Linux drops it from the short ALSA ID, which gives `hw:BANDA` and `hw:BANDB`. With a space, it would keep only the last word, giving `hw:A` and `hw:B`.
+
+## AllStar settings for band A
+
+Voice detection needs the `usbradio` driver; `simpleusb` doesn't have it. These settings come from the AllStarLink source and sample files, and nobody has tested them on this board.
+
+In `usbradio.conf`:
+
+```ini
+carrierfrom = vox     ; detect received audio
+voxhangtime = 500     ; hold time in ms
+ctcssfrom = no
+rxdemod = speaker
+gpio1 = out0          ; receive light
+```
+
+`rxsqvox` in the same file sets the threshold.
+
+In the events section of `rpt.conf`, to drive the receive light:
+
+```ini
+cop,62,GPIO1:1 = c|t|RPT_RXKEYED
+cop,62,GPIO1:0 = c|f|RPT_RXKEYED
+```
+
+## Specific to certain transceivers
+
+Everything else on the board is generic. These parts follow the Kenwood TM-V71, and need checking for any other model, including the TM-D700:
+
+- J3 port A and J4 use Kenwood's 8-pin mic order, including 8 V on pin 2.
+- Port A pin 7 expects speaker audio or nothing. The TM-V71 leaves it unconnected, so that model uses J6. Check what another model puts on the pin before using a straight cable.
+- Q4 expects a squelch output that goes high when squelch opens.
+- The serial cable's far end depends on the model. J5 itself follows the common Cisco console order.
+
+## Ordering
+
+Four layers, 140 × 46 mm, 1.6 mm FR-4: signals and ground on the outside, a ground plane on layer 2, and +5 V and +3.3 V on layer 3. The smallest tracks and gaps are 0.2 mm and 0.15 mm, and the smallest vias are 0.5 mm with a 0.3 mm hole.
+
+The host USB pair is 0.25 mm wide with a 0.15 mm gap, which works out to about 92 Ω with 0.21 mm between layers 1 and 2. Pick a stackup close to that. All parts are on the top. Parts are in [bom.csv](bom.csv).
+
+Check these before ordering:
+
+1. **USB jack, J1:** the footprint was drawn from published dimensions, not from the Würth drawing. Compare it with the drawing or a real 692221030100.
+2. **RJ-45 jacks:** print the board at full size and check that the jacks fit and open toward the front edge.
+3. **RJ-45 lights:** the schematic assumes pins 9 and 10 are the green LED, 11 and 12 the yellow one, and the first pin of each pair is the anode. Check a real RJHSE-5384 and RJHSE-5384-02.
+4. **C24 and C31:** the CM108B datasheet gives no value for the VREF capacitors, so 1 µF is a guess.
+5. **U9 and U10:** the wiring follows the CM108B pin descriptions, not a C-Media reference circuit. R50 and R51 keep the memory chips deselected while power comes up.
+
+Each CP2102N also needs GPIO.0 and GPIO.1 set to TXT and RXT once with Silicon Labs' configurator. Until then the serial LEDs stay dark.
+
+## Checks run
+
+KiCad 9.0.9 reports no electrical or design rule errors, no unrouted nets, and a layout that matches the schematic. The electrical check gives seven warnings about symbols that differ from the library copy. The design rule check gives 13 warnings: 12 for jack outlines that run past the board edge on purpose, and one for J6, whose board-edge notch was moved into the board outline.

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "audio-board")(type "KiCad")(uri "${KIPRJMOD}/audio-board.kicad_sym")(options "")(descr "Parts for the audio and USB board"))
+)
