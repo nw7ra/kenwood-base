@@ -27,6 +27,31 @@ All three boards are copper on both sides, for shielding. The copper stays clear
 
 **Grounding to the box:** the box is anodized, which insulates, and the plates sit on plastic bezels. For the divider to shield well, scrape the inside of the box to bare metal where the divider's edge sits, and bridge the gap with copper foil tape. There is about 0.5 mm of gap at the top and bottom, and about 1 mm at each side plus the open board slots. Try it without the tape first. If transmitting causes hum or USB dropouts, add the tape.
 
+## Metal plates instead
+
+The front and rear plates can also be cut from aluminum. The `metal` folder has a DXF cutting file and a drawing with notes for each one:
+
+- Front: [DXF](metal/front-plate.dxf), [drawing](metal/front-plate-drawing.pdf)
+- Rear: [DXF](metal/rear-plate.dxf), [drawing](metal/rear-plate-drawing.pdf)
+
+Use 1.5 or 1.6 mm (0.063 inch) sheet. Hammond's own plates are 1.5 mm and the circuit-board ones are 1.6 mm, so the jacks reach through the same way. The divider stays a circuit board, because it solders to the RF board.
+
+| | Circuit board | Metal |
+| --- | --- | --- |
+| Strength | Fine for a bench or shelf | Stiffer, better if cables pull on the jacks |
+| Shielding | Copper on both sides | About the same. The gaps at the plastic bezels and the jacks limit both |
+| SPEAKER A hole | 7 mm, with no copper around it | 9 mm, so the jack's metal bushing can't touch the plate |
+| Corner screws | Stand proud | Sit flush, if the shop can countersink sheet this thin |
+| Labels | Printed on | Engraving or stick-on labels, at extra cost |
+
+- **Finish:** order bare aluminum or a conductive chromate finish, often sold as chem film or Alodine. Anodizing, paint and powder coat insulate. If you use one of those, mask or scrape the metal under the SO-239 flanges, the SMA nut and the corner screws.
+- **Keep the SO-239 ground lugs.** The flanges ground to a metal plate, but the RF board still needs its own short ground beside each center pin.
+- **Speaker plug:** use one with a plastic body. A metal body could touch the plate and ground the speaker return.
+- **Thin strips:** the narrowest metal is about 1.6 mm, at the corner holes and between the SERIAL and USB holes. Some laser shops ask for twice the sheet thickness, so ask before ordering. A milling shop should have no trouble.
+- **No countersink:** if the shop can't do it, use pan-head screws with the same thread as the box's.
+
+Order metal plates only after the fit check. The circuit-board plates are cheap enough to use as a trial fit first.
+
 ## Ordering
 
 Two layers, 1.6 mm FR-4, no assembly. The plates are 164.8 × 50.9 mm and the divider is 153 × 46 mm.
