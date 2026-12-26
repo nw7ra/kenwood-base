@@ -91,9 +91,11 @@ Everything else on the board is generic. These parts follow the Kenwood TM-V71, 
 
 ## Ordering
 
-Four layers, 140 × 46 mm, 1.6 mm FR-4: signals and ground on the outside, a ground plane on layer 2, and +5 V and +3.3 V on layer 3. The smallest tracks and gaps are 0.2 mm and 0.15 mm, and the smallest vias are 0.5 mm with a 0.3 mm hole.
+Four layers, 159 × 46 mm, 1.6 mm FR-4: signals and ground on the outside, a ground plane on layer 2, and +5 V and +3.3 V on layer 3. The smallest tracks and gaps are 0.2 mm and 0.15 mm, and the smallest vias are 0.5 mm with a 0.3 mm hole.
 
 The host USB pair is 0.25 mm wide with a 0.15 mm gap, which works out to about 92 Ω with 0.21 mm between layers 1 and 2. Pick a stackup close to that. All parts are on the top. Parts are in [bom.csv](bom.csv).
+
+The board slides into the slots of a Hammond 1455T1201 box, which is why the outer 3.5 mm on each side is bare. The [end plates](../end-plates/README.md) have matching cutouts.
 
 Check these before ordering:
 
