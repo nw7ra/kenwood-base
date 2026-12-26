@@ -101,6 +101,16 @@ Check these before ordering:
 
 Each CP2102N also needs GPIO.0 and GPIO.1 set to TXT and RXT once with Silicon Labs' configurator. Until then the serial LEDs stay dark.
 
+## Factory assembly
+
+Have a board house fit the surface-mount parts. U1 and U5 have contacts underneath, and U3 and U4 have pins 0.5 mm apart, so they are hard to solder by hand. Upload the gerbers, [audio-board-assembly-bom.csv](audio-board-assembly-bom.csv) and [audio-board-assembly-positions.csv](audio-board-assembly-positions.csv).
+
+The part numbers are for JLCPCB, and were in LCSC's stock listings in late 2026. JLCPCB may still match or stock them differently.
+
+**Check the preview before paying.** The rotations use a published KiCad-to-JLCPCB correction table and haven't been tried. Compare pin 1 on every chip, and the stripe on every diode, with the board picture.
+
+That leaves these through-hole parts to solder by hand: J1 to J6, JP2, JP3, RV1, RV2 and RV4.
+
 ## Checks run
 
 KiCad 9.0.9 reports no electrical or design rule errors, no unrouted nets, and a layout that matches the schematic. The electrical check gives seven warnings about symbols that differ from the library copy. The design rule check gives 13 warnings: 12 for jack outlines that run past the board edge on purpose, and one for J6, whose board-edge notch was moved into the board outline.

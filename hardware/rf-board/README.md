@@ -31,6 +31,20 @@ Two layers, 100 × 64 mm, 1.6 mm FR-4, 1 oz copper. The RF tracks are 2.0 mm wid
 
 Print the board at full size and check that the relay and the SO-239 lugs fit before ordering.
 
+## Factory assembly
+
+A board house can fit the small parts, using [rf-board-assembly-bom.csv](rf-board-assembly-bom.csv) and [rf-board-assembly-positions.csv](rf-board-assembly-positions.csv).
+
+The part numbers are for JLCPCB, and were in LCSC's stock listings in late 2026. JLCPCB may still match or stock them differently.
+
+**Check the preview before paying.** The rotations use a published KiCad-to-JLCPCB correction table and haven't been tried. Compare pin 1 on every chip, and the stripe on every diode, with the board picture.
+
+Fit these by hand:
+
+- J1 to J3, J6, J7, K1 and the coax W1.
+- L1, because LCSC's 330 nH part resonates at 300 MHz and this board needs more than 450 MHz. Bourns CW2012A-R33J is listed at 600 MHz and 0.3 A.
+- D1, D2 and R1, which stay off until the coax is trimmed. See the next section.
+
 ## First power-up
 
 1. Leave out D1, D2 and R1. Fit W1 at 370 mm.
