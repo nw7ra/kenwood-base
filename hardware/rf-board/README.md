@@ -12,7 +12,7 @@ This board lets a receiver share one antenna with a dual-band (2 m and 70 cm) tr
 - With K1 powered, the receiver shares the antenna. The transceiver and the receiver each lose about 3.5 dB of receive signal.
 - D1 and D2 short the line within microseconds of a transmit signal, while K1 is still moving. D3 limits what reaches the receiver.
 
-K1 is powered only when the RX ENABLE switch is closed and nothing has transmitted for about 80 ms. A transmission is either PTT line going low, or the detector seeing more than roughly 0.3 W on the antenna line.
+K1 is powered only when the RX ENABLE switch is closed, RX_DIS is low, and nothing has transmitted for about 80 ms. A transmission is either PTT line going low, or the detector seeing more than roughly 0.3 W on the antenna line.
 
 **Turn RX ENABLE off when no receiver is connected.** By calculation, an open SMA with sharing on can cost the transceiver more than 10 dB of receive signal on either band. With the switch off, the branch costs about 0.1 dB.
 
@@ -20,10 +20,17 @@ K1 is powered only when the RX ENABLE switch is closed and nothing has transmitt
 
 | Connector | Pins |
 | --- | --- |
-| J6, to the audio board through the divider | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 TX_N, 6 SHARE |
+| J6, to the audio board through the divider | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 TX_N, 6 RX_DIS |
 | J7, panel switch | Close to enable the receiver |
 
-PTT_A and PTT_B are active low. TX_N goes low during transmit. SHARE goes high while the receiver is on the antenna.
+PTT_A and PTT_B are active low. TX_N goes low during transmit.
+
+RX_DIS is an input. A high level (3 V or more) grounds the receiver whatever the RX ENABLE switch says, and sharing resumes about 80 ms after it goes low again. R16 holds it low when nothing is connected, so the board works as before with pin 6 left open. The [audio board](../audio-board/README.md#rx-disable-override) drives it from a GPIO.
+
+Two details of the transmit sensing:
+
+- U2's spare gate squares up the transmit signal before it resets the 80 ms timer. A PTT line that only gets down to about 0.6 V, such as the hand mic through its series diode, still resets it fully.
+- R10 and R11 are 2010 size (0.75 W). Once K1 has dropped, the diode bias current flows through the relay contact instead, about 100 mA, which puts 0.24 W in each resistor for the whole transmission.
 
 ## Ordering
 

@@ -89,7 +89,7 @@
 	(net 3 "PTT_A")
 	(net 4 "PTT_B")
 	(net 5 "TX_N")
-	(net 6 "SHARE")
+	(net 6 "RX_DIS")
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
 		(uuid "0cf916b5-2ddb-4567-8af8-f504dfc544eb")
@@ -735,7 +735,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 6 "SHARE")
+			(net 6 "RX_DIS")
 			(uuid "434560f4-3b00-4385-b081-92f9418bad19")
 		)
 		(embedded_fonts no)
@@ -863,7 +863,7 @@
 			(size 1.15 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
-			(net 6 "SHARE")
+			(net 6 "RX_DIS")
 			(uuid "890a57f6-9d52-4094-b0b7-5e69aff1b9af")
 		)
 		(pad "2" smd roundrect
@@ -1265,7 +1265,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 6 "SHARE")
+			(net 6 "RX_DIS")
 			(uuid "670c61f6-e73c-4356-8be3-0eb254e44963")
 		)
 		(embedded_fonts no)
@@ -1555,7 +1555,7 @@
 		(layer "Edge.Cuts")
 		(uuid "42c85d5d-e717-4b5c-abd8-f57851d6c911")
 	)
-	(gr_text "SHR"
+	(gr_text "DIS"
 		(at 165.7 59.25 0)
 		(layer "F.SilkS")
 		(uuid "c7e0844a-5ddf-4bce-97d8-bae5a93a1741")
