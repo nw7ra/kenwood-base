@@ -1,6 +1,8 @@
 # Audio and USB board, rev A
 
-This board puts two USB soundcards and a serial port behind one USB cable, and connects them to a dual-band transceiver and a hand mic. It is a KiCad 9 project. Only the schematic exists so far: there is no board layout, and nobody has built or measured it.
+This board puts two USB soundcards and a serial port behind one USB cable, and connects them to a dual-band transceiver and a hand mic. It is a KiCad 9 project. Nobody has built or measured it yet.
+
+![Top of the board](images/top.png)
 
 The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are in [bom.csv](bom.csv).
 
@@ -8,6 +10,7 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 
 - **USB:** a USB2514B hub. Port 1 is the band A soundcard, port 2 is band B, port 3 is the serial port, and port 4 is disabled.
 - **Soundcards:** two CM108B codecs. GPIO3 high keys PTT. On band B, COS pulls VOLDN low.
+- **Soundcard names:** U9 and U10 are 93C46 memory chips that hold each soundcard's USB name. See [Naming the soundcards](#naming-the-soundcards).
 - **Hand mic:** K2 rests with the hand mic connected to the transceiver, so the mic works with USB unplugged. It moves to the soundcard only while codec A is keying and the hand mic isn't pressed.
 - **COS:** band B uses the transceiver's squelch output. Band A has no COS circuit, because the mic jack carries no squelch signal. AllStar detects voice in software instead.
 - **Lights:** the PTT and band B COS lights follow the signal lines. The band A receive light is on when codec A's GPIO1 is high, so it works only while AllStar is running.
@@ -31,6 +34,20 @@ Plugging into J6 disconnects port A pin 7, so band A audio comes from one or the
 | --- | --- |
 | JP2 | Software should see band B COS. Leave it open for Dire Wolf |
 | JP3 | The transceiver's data port is set to 1200 baud, which needs a much lower level |
+
+## Naming the soundcards
+
+A new board shows two soundcards with the same default name. [F4JNT's CM108B EEPROM Manager](https://github.com/F4JNT-AF/CM108B_EEPROM_Manager) writes a name to each one over USB. It has to be done once per box, and the name then shows on any computer. The steps below come from reading the script and the Linux source, and haven't been run on this board.
+
+The script always opens the first CM108B it finds, and this board has two, so hide one while you write the other:
+
+1. Find the two soundcards' USB paths, such as `1-1.1` (hub port 1, band A) and `1-1.2` (hub port 2, band B). `lsusb -t` shows the tree.
+2. Hide band B: `echo 0 | sudo tee /sys/bus/usb/devices/1-1.2/authorized`
+3. Set the product name to `BAND_A` in the script's `config.ini`, leave VID, PID and HID alone, and run it with `--burn_config config.ini`.
+4. Write `1` to the same `authorized` file, hide band A instead, and repeat with `BAND_B`.
+5. Unplug the box, plug it back in, and check with `arecord -l`.
+
+Use the underscore. Linux drops it from the short ALSA ID, which gives `hw:BANDA` and `hw:BANDB`. With a space, it would keep only the last word, giving `hw:A` and `hw:B`.
 
 ## AllStar settings for band A
 
@@ -64,14 +81,22 @@ Everything else on the board is generic. These parts follow the Kenwood TM-V71, 
 - Q4 expects a squelch output that goes high when squelch opens.
 - The serial cable's far end depends on the model. J5 itself follows the common Cisco console order.
 
-## To settle before layout
+## Ordering
 
-1. Check the LEDs on a real RJHSE-5384 and RJHSE-5384-02. The schematic assumes pins 9 and 10 are the green LED, 11 and 12 the yellow one, and the first pin of each pair is the anode. I could not confirm this from the drawing.
-2. Draw the footprint for the USB jack, Würth 692221030100. KiCad has none, so J1 has no footprint yet.
-3. Confirm the CM108B VREF capacitors, C24 and C31. The datasheet gives no value, so 1 µF is a guess.
+Four layers, 140 × 46 mm, 1.6 mm FR-4: signals and ground on the outside, a ground plane on layer 2, and +5 V and +3.3 V on layer 3. The smallest tracks and gaps are 0.2 mm and 0.15 mm, and the smallest vias are 0.5 mm with a 0.3 mm hole.
+
+The host USB pair is 0.25 mm wide with a 0.15 mm gap, which works out to about 92 Ω with 0.21 mm between layers 1 and 2. Pick a stackup close to that. All parts are on the top. Parts are in [bom.csv](bom.csv).
+
+Check these before ordering:
+
+1. **USB jack, J1:** the footprint was drawn from published dimensions, not from the Würth drawing. Compare it with the drawing or a real 692221030100.
+2. **RJ-45 jacks:** print the board at full size and check that the jacks fit and open toward the front edge.
+3. **RJ-45 lights:** the schematic assumes pins 9 and 10 are the green LED, 11 and 12 the yellow one, and the first pin of each pair is the anode. Check a real RJHSE-5384 and RJHSE-5384-02.
+4. **C24 and C31:** the CM108B datasheet gives no value for the VREF capacitors, so 1 µF is a guess.
+5. **U9 and U10:** the wiring follows the CM108B pin descriptions, not a C-Media reference circuit. R50 and R51 keep the memory chips deselected while power comes up.
 
 Each CP2102N also needs GPIO.0 and GPIO.1 set to TXT and RXT once with Silicon Labs' configurator. Until then the serial LEDs stay dark.
 
 ## Checks run
 
-KiCad 9.0.9 reports no electrical rule errors. It gives seven warnings about symbols that differ from the library copy.
+KiCad 9.0.9 reports no electrical or design rule errors, no unrouted nets, and a layout that matches the schematic. The electrical check gives seven warnings about symbols that differ from the library copy. The design rule check gives 13 warnings: 12 for jack outlines that run past the board edge on purpose, and one for J6, whose board-edge notch was moved into the board outline.
