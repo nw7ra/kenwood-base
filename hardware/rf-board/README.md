@@ -1,29 +1,29 @@
 # RF board, rev A
 
-This board lets an SDR share one antenna with a dual-band Kenwood, and grounds the SDR whenever the radio transmits. It is a KiCad 9 project. Nobody has built or measured it yet.
+This board lets a receiver share one antenna with a dual-band (2 m and 70 cm) transceiver, and grounds the receiver whenever the transceiver transmits. Nothing on it is specific to one radio model. In this project the receiver is an SDR. It is a KiCad 9 project. Nobody has built or measured it yet.
 
 ![Top of the board](images/top.png)
 
 ## How it works
 
-- The antenna and Kenwood connectors are joined by one track, so the radio is on the antenna whatever the rest of the board does.
-- The SDR branch leaves that track through C1 and a quarter-wave length of RG-316 (W1, soldered from J4 to J5).
-- With K1 unpowered, the far end of W1 is grounded. The branch then looks like an open circuit to the radio, and the SDR is disconnected.
-- With K1 powered, the SDR shares the antenna. Each receiver loses about 3.5 dB.
-- D1 and D2 short the line within microseconds of a transmit signal, while K1 is still moving. D3 limits what reaches the SDR.
+- The antenna and transceiver connectors are joined by one track, so the transceiver is on the antenna whatever the rest of the board does.
+- The receiver branch leaves that track through C1 and a quarter-wave length of RG-316 (W1, soldered from J4 to J5).
+- With K1 unpowered, the far end of W1 is grounded. The branch then looks like an open circuit to the transceiver, and the receiver is disconnected.
+- With K1 powered, the receiver shares the antenna. The transceiver and the receiver each lose about 3.5 dB of receive signal.
+- D1 and D2 short the line within microseconds of a transmit signal, while K1 is still moving. D3 limits what reaches the receiver.
 
-K1 is powered only when the SDR ENABLE switch is closed and nothing has transmitted for about 80 ms. A transmission is either PTT line going low, or the detector seeing more than roughly 0.3 W on the antenna line.
+K1 is powered only when the RX ENABLE switch is closed and nothing has transmitted for about 80 ms. A transmission is either PTT line going low, or the detector seeing more than roughly 0.3 W on the antenna line.
 
-**Turn SDR ENABLE off when no SDR is connected.** By calculation, an open SMA with sharing on can cost the Kenwood more than 10 dB of receive signal on either band. With the switch off, the branch costs about 0.1 dB.
+**Turn RX ENABLE off when no receiver is connected.** By calculation, an open SMA with sharing on can cost the transceiver more than 10 dB of receive signal on either band. With the switch off, the branch costs about 0.1 dB.
 
 ## Connections
 
 | Connector | Pins |
 | --- | --- |
 | J6, to the audio board | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 TX_N, 6 SHARE |
-| J7, panel switch | Close to enable the SDR |
+| J7, panel switch | Close to enable the receiver |
 
-PTT_A and PTT_B are active low. TX_N goes low during transmit. SHARE goes high while the SDR is on the antenna.
+PTT_A and PTT_B are active low. TX_N goes low during transmit. SHARE goes high while the receiver is on the antenna.
 
 ## Ordering
 
@@ -34,9 +34,9 @@ Print the board at full size and check that the relay and the SO-239 lugs fit be
 ## First power-up
 
 1. Leave out D1, D2 and R1. Fit W1 at 370 mm.
-2. With K1 unpowered and 50 Ω on the Kenwood port, sweep the antenna port. Trim W1 until SWR is lowest near 146 MHz and 440 MHz, at about 351 mm.
+2. With K1 unpowered and 50 Ω on the transceiver port, sweep the antenna port. Trim W1 until SWR is lowest near 146 MHz and 440 MHz, at about 351 mm.
 3. Fit D1, D2 and R1, then sweep again.
-4. Transmit into a dummy load at 5 W, then 50 W. Measure the SMA port through a 40 dB attenuator. Don't connect an SDR until it stays under −10 dBm.
+4. Transmit into a dummy load at 5 W, then 50 W. Measure the SMA port through a 40 dB attenuator. Don't connect a receiver until it stays under −10 dBm.
 
 ## Checks run
 

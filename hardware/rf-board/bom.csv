@@ -12,12 +12,12 @@ D9,1,1N4148W,D_SOD-123,
 D10,1,12V,D_SOD-123,"BZT52C12 or equivalent, 12 V zener"
 D11,1,SHARE green,LED_0805_2012Metric,
 J1,1,ANTENNA SO-239,SO239_PinPad,"4-hole flange, 25.4 mm square, PTFE"
-J2,1,KENWOOD SO-239,SO239_PinPad,"4-hole flange, 25.4 mm square, PTFE"
-J3,1,SDR SMA,SMA_Amphenol_132289_EdgeMount,Amphenol 132289
+J2,1,TRANSCEIVER SO-239,SO239_PinPad,"4-hole flange, 25.4 mm square, PTFE"
+J3,1,RX SMA,SMA_Amphenol_132289_EdgeMount,Amphenol 132289
 J4,1,LINE START,Coax_RG316_Pads,No part: solder RG-316 here
 J5,1,LINE END,Coax_RG316_Pads,No part: solder RG-316 here
 J6,1,CONTROL,PinHeader_1x06_P2.54mm_Vertical,Header to the audio board
-J7,1,SDR ENABLE,PinHeader_1x02_P2.54mm_Vertical,Header for the panel switch
+J7,1,RX ENABLE,PinHeader_1x02_P2.54mm_Vertical,Header for the panel switch
 K1,1,HF3-53S,Relay_TE_HF3S_50ohm,TE 2-1462051-3 (HF3 53S)
 L1,1,330nH,L_0805_2012Metric,"Self-resonance above 450 MHz, 150 mA or more"
 "Q1,Q2",2,2N7002,SOT-23,
@@ -33,4 +33,4 @@ R13,1,330k,R_0805_2012Metric,
 U1,1,LMV331,SOT-23-5,
 U2,1,74HC14,SOIC-14_3.9x8.7mm_P1.27mm,
 W1,1,RG-316 coax,,"370 mm to start, trimmed to about 351 mm"
-SW1,1,SPST panel switch,,"SDR ENABLE, wires to J7"
+SW1,1,SPST panel switch,,"RX ENABLE, wires to J7"

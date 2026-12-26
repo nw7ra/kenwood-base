@@ -1,0 +1,51 @@
+# Audio and USB board, rev A
+
+This board puts two USB soundcards and a serial port behind one USB cable, and connects them to a dual-band transceiver and a hand mic. It is a KiCad 9 project. Only the schematic exists so far: there is no board layout, and nobody has built or measured it.
+
+The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are in [bom.csv](bom.csv).
+
+## What's on it
+
+- **USB:** a USB2514B hub. Port 1 is the band A soundcard, port 2 is band B, port 3 is the serial port, and port 4 is disabled.
+- **Soundcards:** two CM108B codecs. GPIO3 high keys PTT. COS pulls VOLDN low.
+- **Hand mic:** K1 rests with the hand mic connected to the transceiver, so the mic works with USB unplugged. It moves to the soundcard only while codec A is keying and the hand mic isn't pressed.
+- **COS:** band A compares rectified speaker audio with the RV3 setting. Band B uses the transceiver's squelch output.
+- **Serial:** a CP2102N and a MAX3232 give RS-232 on an RJ-45.
+
+## Connections
+
+| Connector | Use | Pins |
+| --- | --- | --- |
+| J1 | Host, USB 3 Type-B wired for USB 2.0 | |
+| J2 | RF board J6 | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 and 6 not connected |
+| J3 port A | Transceiver mic jack | 1 up, 2 8 V, 3 GND, 4 PTT, 5 mic ground, 6 mic audio, 7 speaker audio in, 8 down |
+| J3 port B | Transceiver data jack | 1 receive audio, 2 transmit audio, 3 PTT, 4 COS, 5 not connected, 6 to 8 GND |
+| J4 | Hand mic | Same as port A, with pin 7 open |
+| J5 | Transceiver serial port | 1 CTS in, 3 receive in, 5 GND, 6 transmit out, 8 RTS out, others open |
+
+| Jumper | Fit it when |
+| --- | --- |
+| JP1 | AllStar should see band A COS |
+| JP2 | Software should see band B COS. Leave it open for Dire Wolf |
+| JP3 | The transceiver's data port is set to 1200 baud, which needs a much lower level |
+
+## Specific to certain transceivers
+
+Everything else on the board is generic. These parts follow the Kenwood TM-V71, and need checking for any other model, including the TM-D700:
+
+- J3 port A and J4 use Kenwood's 8-pin mic order, including 8 V on pin 2.
+- Speaker audio reaches port A pin 7 because the TM-V71 leaves that mic pin unconnected.
+- Q4 expects a squelch output that goes high when squelch opens.
+- The serial cable's far end depends on the model. J5 itself follows the common Cisco console order.
+
+## To settle before layout
+
+1. Check the LEDs on a real RJHSE-5384 and RJHSE-5384-02. The schematic assumes pins 9 and 10 are the green LED, 11 and 12 the yellow one, and the first pin of each pair is the anode. I could not confirm this from the drawing.
+2. Draw the footprint for the USB jack, Würth 692221030100. KiCad has none, so J1 has no footprint yet.
+3. Confirm the CM108B VREF capacitors, C24 and C31. The datasheet gives no value, so 1 µF is a guess.
+
+Each CP2102N also needs GPIO.0 and GPIO.1 set to TXT and RXT once with Silicon Labs' configurator. Until then the serial LEDs stay dark.
+
+## Checks run
+
+KiCad 9.0.9 reports no electrical rule errors. It gives six warnings about symbols that differ from the library copy.
