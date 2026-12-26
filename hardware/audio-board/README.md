@@ -16,6 +16,10 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 - **Lights:** the PTT and band B COS lights follow the signal lines. The band A receive light is on when codec A's GPIO1 is high, so it works only while AllStar is running.
 - **Serial:** a CP2102N and a MAX3232 give RS-232 on an RJ-45.
 
+## Layout
+
+The board is divided into areas, each behind its jack: USB hub and power, serial, band B, band A, and hand mic. Lines on the board mark the borders. The two soundcard areas use the same arrangement, and the light driver U8 sits between them. Each soundcard's name memory is on its left, its PTT parts are at the bottom left, and its level trimmers are along the bottom edge.
+
 ## Connections
 
 With the board seen from above and the jacks at the top, the order from left to right is USB, serial, band B, band A, speaker A, hand mic. Facing the jacks from outside the box, it runs right to left.
@@ -100,6 +104,16 @@ Check these before ordering:
 5. **U9 and U10:** the wiring follows the CM108B pin descriptions, not a C-Media reference circuit. R50 and R51 keep the memory chips deselected while power comes up.
 
 Each CP2102N also needs GPIO.0 and GPIO.1 set to TXT and RXT once with Silicon Labs' configurator. Until then the serial LEDs stay dark.
+
+## Factory assembly
+
+Have a board house fit the surface-mount parts. U1 and U5 have contacts underneath, and U3 and U4 have pins 0.5 mm apart, so they are hard to solder by hand. Upload the gerbers, [audio-board-assembly-bom.csv](audio-board-assembly-bom.csv) and [audio-board-assembly-positions.csv](audio-board-assembly-positions.csv).
+
+The part numbers are for JLCPCB, and were in LCSC's stock listings in late 2026. JLCPCB may still match or stock them differently.
+
+**Check the preview before paying.** The rotations use a published KiCad-to-JLCPCB correction table and haven't been tried. Compare pin 1 on every chip, and the stripe on every diode, with the board picture.
+
+That leaves these through-hole parts to solder by hand: J1 to J6, JP2, JP3, RV1, RV2 and RV4.
 
 ## Checks run
 
