@@ -7,9 +7,10 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 ## What's on it
 
 - **USB:** a USB2514B hub. Port 1 is the band A soundcard, port 2 is band B, port 3 is the serial port, and port 4 is disabled.
-- **Soundcards:** two CM108B codecs. GPIO3 high keys PTT. COS pulls VOLDN low.
+- **Soundcards:** two CM108B codecs. GPIO3 high keys PTT. On band B, COS pulls VOLDN low.
 - **Hand mic:** K2 rests with the hand mic connected to the transceiver, so the mic works with USB unplugged. It moves to the soundcard only while codec A is keying and the hand mic isn't pressed.
-- **COS:** band A compares rectified speaker audio with the RV3 setting. Band B uses the transceiver's squelch output.
+- **COS:** band B uses the transceiver's squelch output. Band A has no COS circuit, because the mic jack carries no squelch signal. AllStar detects voice in software instead.
+- **Lights:** the PTT and band B COS lights follow the signal lines. The band A receive light is on when codec A's GPIO1 is high, so it works only while AllStar is running.
 - **Serial:** a CP2102N and a MAX3232 give RS-232 on an RJ-45.
 
 ## Connections
@@ -25,9 +26,31 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 
 | Jumper | Fit it when |
 | --- | --- |
-| JP1 | AllStar should see band A COS |
 | JP2 | Software should see band B COS. Leave it open for Dire Wolf |
 | JP3 | The transceiver's data port is set to 1200 baud, which needs a much lower level |
+
+## AllStar settings for band A
+
+Voice detection needs the `usbradio` driver; `simpleusb` doesn't have it. These settings come from the AllStarLink source and sample files, and nobody has tested them on this board.
+
+In `usbradio.conf`:
+
+```ini
+carrierfrom = vox     ; detect received audio
+voxhangtime = 500     ; hold time in ms
+ctcssfrom = no
+rxdemod = speaker
+gpio1 = out0          ; receive light
+```
+
+`rxsqvox` in the same file sets the threshold.
+
+In the events section of `rpt.conf`, to drive the receive light:
+
+```ini
+cop,62,GPIO1:1 = c|t|RPT_RXKEYED
+cop,62,GPIO1:0 = c|f|RPT_RXKEYED
+```
 
 ## Specific to certain transceivers
 
@@ -48,4 +71,4 @@ Each CP2102N also needs GPIO.0 and GPIO.1 set to TXT and RXT once with Silicon L
 
 ## Checks run
 
-KiCad 9.0.9 reports no electrical rule errors. It gives six warnings about symbols that differ from the library copy.
+KiCad 9.0.9 reports no electrical rule errors. It gives seven warnings about symbols that differ from the library copy.
