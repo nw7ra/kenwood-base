@@ -8,12 +8,13 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 
 ## What's on it
 
-- **USB:** a USB2514B hub. Port 1 is the band A soundcard, port 2 is band B, port 3 is the serial port, and port 4 is disabled.
+- **USB:** a USB-C jack and a USB2514B hub. R52 and R53 tell a USB-C host to turn on its 5 V. Port 1 is the band A soundcard, port 2 is band B, port 3 is the serial port, and port 4 is disabled.
 - **Soundcards:** two CM108B codecs. GPIO3 high keys PTT. On band B, COS pulls VOLDN low.
+- **Lockout:** band A wins. While AllStar or the hand mic keys band A, Q6 stops the band B soundcard from keying. If band B is already transmitting, it drops off. See [PTT lockout and busy signals](#ptt-lockout-and-busy-signals).
 - **Soundcard names:** U9 and U10 are 93C46 memory chips that hold each soundcard's USB name. See [Naming the soundcards](#naming-the-soundcards).
 - **Hand mic:** K2 rests with the hand mic connected to the transceiver, so the mic works with USB unplugged. It moves to the soundcard only while codec A is keying and the hand mic isn't pressed.
 - **COS:** band B uses the transceiver's squelch output. Band A has no COS circuit, because the mic jack carries no squelch signal. AllStar detects voice in software instead.
-- **Lights:** the PTT and band B COS lights follow the signal lines. The band A receive light is on when codec A's GPIO1 is high, so it works only while AllStar is running.
+- **Lights:** the PTT and band B COS lights follow the signal lines, so the band B PTT light stays dark when the lockout blocks it. The band A receive light is on when codec A's GPIO1 is high, so it works only while AllStar is running.
 - **Serial:** a CP2102N and a MAX3232 give RS-232 on an RJ-45.
 
 ## Layout
@@ -26,7 +27,7 @@ With the board seen from above and the jacks at the top, the order from left to 
 
 | Connector | Use | Pins |
 | --- | --- | --- |
-| J1 | Host, USB 3 Type-B wired for USB 2.0 | |
+| J1 | Host, USB-C, USB 2.0 speed | |
 | J2 | RF board J6 | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 and 6 not connected |
 | J3 port A | Transceiver mic jack | 1 up, 2 8 V, 3 GND, 4 PTT, 5 mic ground, 6 mic audio, 7 speaker audio in (optional), 8 down |
 | J3 port B | Transceiver data jack | 1 receive audio, 2 transmit audio, 3 PTT, 4 COS, 5 not connected, 6 to 8 GND |
@@ -80,6 +81,24 @@ cop,62,GPIO1:1 = c|t|RPT_RXKEYED
 cop,62,GPIO1:0 = c|f|RPT_RXKEYED
 ```
 
+## PTT lockout and busy signals
+
+The lockout is hardware, so it works whatever the software does. It needs no software or USB data, and doesn't affect the hand mic, including when USB is unplugged. The band B software isn't told when it's blocked. Anything it sends without a retry, such as an APRS beacon, is lost.
+
+Each soundcard's GPIO4 is an input that reads 1 while the other band transmits:
+
+| Soundcard | GPIO4 reads 1 when |
+| --- | --- |
+| Band A | Band B is transmitting |
+| Band B | AllStar or the hand mic is transmitting on band A |
+
+- **Band B:** a helper program can read it from the soundcard's `/dev/hidraw` device. The CM108B sends a report whenever a GPIO input changes. GPIO4 is bit 3 (`0x08`) of the second data byte, HID_IR1.
+- **Band A:** AllStar takes over this soundcard's control interface, so read the signal through AllStar. Set `gpio4 = in` in `usbradio.conf`, and app_rpt then sets the variable `RPT_URI_GPIO4`, which can trigger events in `rpt.conf`.
+
+This comes from the CM108B datasheet and the AllStarLink source, and hasn't been tested. Leave GPIO4 as an input. R54 and R55 protect the chips if software sets it as an output by mistake.
+
+To remove the lockout, for example with two separate transceivers, leave out Q6. The busy signals still work.
+
 ## Specific to certain transceivers
 
 Everything else on the board is generic. These parts follow the Kenwood TM-V71, and need checking for any other model, including the TM-D700:
@@ -91,13 +110,15 @@ Everything else on the board is generic. These parts follow the Kenwood TM-V71, 
 
 ## Ordering
 
-Four layers, 140 × 46 mm, 1.6 mm FR-4: signals and ground on the outside, a ground plane on layer 2, and +5 V and +3.3 V on layer 3. The smallest tracks and gaps are 0.2 mm and 0.15 mm, and the smallest vias are 0.5 mm with a 0.3 mm hole.
+Four layers, 159 × 46 mm, 1.6 mm FR-4: signals and ground on the outside, a ground plane on layer 2, and +5 V and +3.3 V on layer 3. The smallest tracks and gaps are 0.2 mm and 0.15 mm, and the smallest vias are 0.5 mm with a 0.3 mm hole.
 
 The host USB pair is 0.25 mm wide with a 0.15 mm gap, which works out to about 92 Ω with 0.21 mm between layers 1 and 2. Pick a stackup close to that. All parts are on the top. Parts are in [bom.csv](bom.csv).
 
+The board slides into the slots of a Hammond 1455T1201 box, which is why the outer 3.5 mm on each side is bare. The [end plates](../end-plates/README.md) have matching cutouts.
+
 Check these before ordering:
 
-1. **USB jack, J1:** the footprint was drawn from published dimensions, not from the Würth drawing. Compare it with the drawing or a real 692221030100.
+1. **USB-C jack, J1:** the shell is set to stick out about 0.5 mm past the board edge. Check that a cable still plugs in fully through the end plate.
 2. **RJ-45 jacks:** print the board at full size and check that the jacks fit and open toward the front edge.
 3. **RJ-45 lights:** the schematic assumes pins 9 and 10 are the green LED, 11 and 12 the yellow one, and the first pin of each pair is the anode. Check a real RJHSE-5384 and RJHSE-5384-02.
 4. **C24 and C31:** the CM108B datasheet gives no value for the VREF capacitors, so 1 µF is a guess.
@@ -113,8 +134,8 @@ The part numbers are for JLCPCB, and were in LCSC's stock listings in late 2026.
 
 **Check the preview before paying.** The rotations use a published KiCad-to-JLCPCB correction table and haven't been tried. Compare pin 1 on every chip, and the stripe on every diode, with the board picture.
 
-That leaves these through-hole parts to solder by hand: J1 to J6, JP2, JP3, RV1, RV2 and RV4.
+That leaves these through-hole parts to solder by hand: J2 to J6, JP2, JP3, RV1, RV2 and RV4.
 
 ## Checks run
 
-KiCad 9.0.9 reports no electrical or design rule errors, no unrouted nets, and a layout that matches the schematic. The electrical check gives seven warnings about symbols that differ from the library copy. The design rule check gives 13 warnings: 12 for jack outlines that run past the board edge on purpose, and one for J6, whose board-edge notch was moved into the board outline.
+KiCad 9.0.9 reports no electrical or design rule errors, no unrouted nets, and a layout that matches the schematic. The electrical check gives eight warnings about symbols that differ from the library copy. The design rule check gives 15 warnings: 14 for jack outlines that run past the board edge on purpose, and one for J6, whose board-edge notch was moved into the board outline.

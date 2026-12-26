@@ -20,16 +20,21 @@ K1 is powered only when the RX ENABLE switch is closed and nothing has transmitt
 
 | Connector | Pins |
 | --- | --- |
-| J6, to the audio board | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 TX_N, 6 SHARE |
+| J6, to the audio board through the divider | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 TX_N, 6 SHARE |
 | J7, panel switch | Close to enable the receiver |
 
 PTT_A and PTT_B are active low. TX_N goes low during transmit. SHARE goes high while the receiver is on the antenna.
 
 ## Ordering
 
-Two layers, 100 × 64 mm, 1.6 mm FR-4, 1 oz copper. The RF tracks are 2.0 mm wide with a 0.5 mm gap to ground, which works out to about 50 Ω on that board. Parts are in [bom.csv](bom.csv).
+Two layers, 159 × 74.8 mm, 1.6 mm FR-4, 1 oz copper. The RF tracks are 2.0 mm wide with a 0.5 mm gap to ground, which works out to about 50 Ω on that board. Parts are in [bom.csv](bom.csv).
 
-Print the board at full size and check that the relay and the SO-239 lugs fit before ordering.
+The board slides into the slots of a Hammond 1455T1201 box behind the audio board. Two notches in the front edge make room for the backs of the SO-239s, and a shallower one for the SMA flange. The bare pads along the back edge solder to a [divider](../end-plates/README.md) that shields the audio board.
+
+Check these with real parts on a full-size print before ordering:
+
+1. **SO-239 notches:** they are 6 mm deep, which is an estimate. The body behind the panel must clear the notch, and the center pin must reach its pad.
+2. **Relay and SO-239 ground lugs:** check that they line up with their pads and holes.
 
 ## Factory assembly
 
