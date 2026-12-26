@@ -16,6 +16,7 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 - **COS:** band B uses the transceiver's squelch output. Band A has no COS circuit, because the mic jack carries no squelch signal. AllStar detects voice in software instead.
 - **Lights:** the PTT and band B COS lights follow the signal lines, so the band B PTT light stays dark when the lockout blocks it. The band A receive light is on when codec A's GPIO1 is high, so it works only while AllStar is running.
 - **Serial:** a CP2102N and a MAX3232 give RS-232 on an RJ-45.
+- **RX disable:** the CP2102N's GPIO.3 can ground the receiver on the RF board from software, whatever the panel switch says. See [RX disable override](#rx-disable-override).
 
 ## Layout
 
@@ -28,7 +29,7 @@ With the board seen from above and the jacks at the top, the order from left to 
 | Connector | Use | Pins |
 | --- | --- | --- |
 | J1 | Host, USB-C, USB 2.0 speed | |
-| J2 | RF board J6 | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 and 6 not connected |
+| J2 | RF board J6 | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 not connected, 6 RX_DIS |
 | J3 port A | Transceiver mic jack | 1 up, 2 8 V, 3 GND, 4 PTT, 5 mic ground, 6 mic audio, 7 speaker audio in (optional), 8 down |
 | J3 port B | Transceiver data jack | 1 receive audio, 2 transmit audio, 3 PTT, 4 COS, 5 not connected, 6 to 8 GND |
 | J4 | Hand mic | Same as port A, with pin 7 open |
@@ -98,6 +99,21 @@ Each soundcard's GPIO4 is an input that reads 1 while the other band transmits:
 This comes from the CM108B datasheet and the AllStarLink source, and hasn't been tested. Leave GPIO4 as an input. R54 and R55 protect the chips if software sets it as an output by mistake.
 
 To remove the lockout, for example with two separate transceivers, leave out Q6. The busy signals still work.
+
+## RX disable override
+
+Software can take the receiver off the antenna without anyone touching the RX ENABLE switch. It can only disable: with the switch off, the receiver stays grounded.
+
+| CP2102N GPIO.3 | RX_DIS (J2 pin 6) | Receiver |
+| --- | --- | --- |
+| High, or not driven | Low | Follows the RX ENABLE switch |
+| Low | High | Grounded |
+
+Q7 inverts the pin, and R57 holds Q7 on while the pin floats. So the override is off when the box powers up, while the chip is in reset, and with the control cable unplugged.
+
+The GPIO is on the serial chip, not a soundcard, because Dire Wolf rewrites every GPIO on its soundcard each time it keys. Linux shows the CP2102N's pins as a GPIO chip, where GPIO.3 is line 3. `gpiodetect` lists the chip, and `gpioset` from libgpiod can drive the line. This comes from the Linux `cp210x` driver source and hasn't been tested.
+
+Unplugging the box or cutting its USB power always returns the override to off. A host reboot that leaves USB power on may keep the last setting, so have the software set the line at startup.
 
 ## Specific to certain transceivers
 
