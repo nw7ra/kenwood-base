@@ -16,6 +16,10 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 - **Lights:** the PTT and band B COS lights follow the signal lines. The band A receive light is on when codec A's GPIO1 is high, so it works only while AllStar is running.
 - **Serial:** a CP2102N and a MAX3232 give RS-232 on an RJ-45.
 
+## Layout
+
+The board is divided into areas, each behind its jack: USB hub and power, serial, band B, band A, and hand mic. Lines on the board mark the borders. The two soundcard areas use the same arrangement, and the light driver U8 sits between them. Each soundcard's name memory is on its left, its PTT parts are at the bottom left, and its level trimmers are along the bottom edge.
+
 ## Connections
 
 With the board seen from above and the jacks at the top, the order from left to right is USB, serial, band B, band A, speaker A, hand mic. Facing the jacks from outside the box, it runs right to left.
