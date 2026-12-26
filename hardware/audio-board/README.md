@@ -19,10 +19,13 @@ The schematic is also available as a [PDF](audio-board-schematic.pdf). Parts are
 | --- | --- | --- |
 | J1 | Host, USB 3 Type-B wired for USB 2.0 | |
 | J2 | RF board J6 | 1 +5 V, 2 GND, 3 PTT_A, 4 PTT_B, 5 and 6 not connected |
-| J3 port A | Transceiver mic jack | 1 up, 2 8 V, 3 GND, 4 PTT, 5 mic ground, 6 mic audio, 7 speaker audio in, 8 down |
+| J3 port A | Transceiver mic jack | 1 up, 2 8 V, 3 GND, 4 PTT, 5 mic ground, 6 mic audio, 7 speaker audio in (optional), 8 down |
 | J3 port B | Transceiver data jack | 1 receive audio, 2 transmit audio, 3 PTT, 4 COS, 5 not connected, 6 to 8 GND |
 | J4 | Hand mic | Same as port A, with pin 7 open |
+| J6 | Transceiver speaker output, 3.5 mm | Tip audio, sleeve return, ring not connected |
 | J5 | Transceiver serial port | 1 CTS in, 3 receive in, 5 GND, 6 transmit out, 8 RTS out, others open |
+
+Plugging into J6 disconnects port A pin 7, so band A audio comes from one or the other. For most transceivers, a plain mic cable plus a 3.5 mm mono cable is enough. The signal return is the mic cable's ground: R29 (4.7 kΩ) keeps the plug sleeve off the box ground, because some speaker outputs drive both wires. J6 has a metal bushing, so keep it from touching a metal case.
 
 | Jumper | Fit it when |
 | --- | --- |
@@ -57,7 +60,7 @@ cop,62,GPIO1:0 = c|f|RPT_RXKEYED
 Everything else on the board is generic. These parts follow the Kenwood TM-V71, and need checking for any other model, including the TM-D700:
 
 - J3 port A and J4 use Kenwood's 8-pin mic order, including 8 V on pin 2.
-- Speaker audio reaches port A pin 7 because the TM-V71 leaves that mic pin unconnected.
+- Port A pin 7 expects speaker audio or nothing. The TM-V71 leaves it unconnected, so that model uses J6. Check what another model puts on the pin before using a straight cable.
 - Q4 expects a squelch output that goes high when squelch opens.
 - The serial cable's far end depends on the model. J5 itself follows the common Cisco console order.
 
